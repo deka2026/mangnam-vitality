@@ -104,6 +104,9 @@ export default function Home({ searchParams }: { searchParams?: { region?: strin
         </div>
       </section>
 
+      {/* 12-13: 업무 시작 자리. 공용 막대(ai-dock.js)가 여기에 상담창을 그린다 */}
+      <div className="container-page pt-6"><div id="skai-here" /></div>
+
       <section className="border-b border-sea-100 bg-white">
         <div className="container-page py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {c.stats.map((s) => (
