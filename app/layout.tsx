@@ -16,10 +16,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
         />
-        {/* 2026-10-18 이사장 지시: 모든 상세 페이지 상단에 사교원 AI 대화창 */}
-        <script src="https://sakyowon.co.kr/ai-dock.js?v=20261108b" defer></script>
       </head>
       <body>
+        {/* 2026-10-18 이사장 지시: 모든 상세 페이지 상단에 사교원 AI 대화창.
+            12-14: head 에서 defer 로 부르면 막대가 수화 전에 body 를 건드려 React 가 화면을 통째로 다시 그렸다(오류 #418·#423).
+            수화가 끝난 뒤(load) 붙인다. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "addEventListener('load',function(){var s=document.createElement('script');s.src='https://sakyowon.co.kr/ai-dock.js?v=20261108b';document.body.appendChild(s)})",
+          }}
+        />
         <Sidebar />
         <div className="lg:pl-64 min-h-screen flex flex-col">
           <main className="flex-1">{children}</main>
